@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حلايا - Halaya Cafe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #1a1a1a;
+            --silver: #C0C0C0;
+            --red: #D32F2F;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            display: flex;
+            background-color: var(--black);
+            color: var(--white);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* خلفية التطبيق الإبداعية */
+        .app-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1000');
+            background-size: cover;
+            z-index: -1;
+        }
+
+        /* القائمة اليمنى (Sidebar) */
+        .sidebar {
+            width: 250px;
+            background: rgba(26, 26, 26, 0.95);
+            border-left: 2px solid var(--silver);
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            box-shadow: 5px 0 15px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 40px;
+            color: var(--red);
+            text-align: center;
+            border-bottom: 2px solid var(--silver);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .side-nav {
+            list-style: none;
+            padding: 0;
+        }
+
+        .side-nav li {
+            padding: 15px;
+            margin-bottom: 10px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            border-right: 4px solid transparent;
+        }
+
+        .side-nav li:hover {
+            background: var(--red);
+            border-right: 4px solid var(--silver);
+        }
+
+        /* محتوى التطبيق الرئيسي */
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .hero-text {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero-text h2 {
+            font-size: 32px;
+            color: var(--silver);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* شبكة المنتجات */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .item-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            border: 1px solid var(--silver);
+            overflow: hidden;
+            text-align: center;
+            padding-bottom: 15px;
+        }
+
+        .item-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .item-card h3 { color: var(--red); margin: 10px 0; }
+
+        /* سلة المشتريات والدفع */
+        .checkout-box {
+            background: rgba(255,255,255,0.95);
+            color: var(--black);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 40px;
+            max-width: 500px;
+        }
+
+        .payment-options {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .pay-btn {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid var(--black);
+            background: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .pay-btn.active { background: var(--red); color: white; border: none; }
+
+        .order-finish {
+            background: var(--black);
+            color: var(--gold);
+            width: 100%;
+            padding: 15px;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+
+        /* كود الخصم */
+        .promo-box {
+            background: var(--red);
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-bg"></div>
+
+    <!-- القائمة اليمنى -->
+    <aside class="sidebar">
+        <div class="logo">حلايا</div>
+        <ul class="side-nav">
+            <li>🏠 الرئيسية</li>
+            <li>🍰 قسم البسبوسة</li>
+            <li>🥧 الحلويات</li>
+            <li>☕ مشروبات ساخنة</li>
+            <li>🥤 مشروبات باردة</li>
+            <li>🛒 سلة الطلبات</li>
+        </ul>
+        
+        <!-- فكرة كود الخصم -->
+        <div class="promo-box">
+            🎁 كود: <b>COFFEE10</b><br>
+            خصم 10% عند شراء كل كوب!
+        </div>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <div class="hero-text">
+            <h2>"يومك يستاهل شيء حلو.." ✨</h2>
+        </div>
+
+        <h3 style="color:var(--silver); border-right: 5px solid var(--red); padding-right: 10px;">جديدنا: قسم البسبوسة</h3>
+        <div class="items-grid">
+            <div class="item-card">
+                <img src="https://images.unsplash.com/photo-1579306194872-64d3b7bac4c2?q=80&w=400" alt="بسبوسة">
+                <h3>بسبوسة حلايا الملكية</h3>
+                <p>25 ريال</p>
+                <button class="pay-btn active">إضافة للسلة</button>
+            </div>
+            <!-- يمكن تكرار الأصناف هنا -->
+        </div>
+
+        <!-- منطقة الدفع -->
+        <div class="checkout-box">
+            <h3>ملخص الطلب</h3>
+            <p>إجمالي المبلغ: 45.00 ريال</p>
+            
+            <label>طريقة الدفع:</label>
+            <div class="payment-options">
+                <button class="pay-btn active">💳 بطاقة</button>
+                <button class="pay-btn">💵 كاش</button>
+            </div>
+
+            <button class="order-finish" onclick="alert('شكراً لك على طلبك من حلايا! سيتم تجهيز طلبك حالاً.')">إتمام الطلب</button>
+            <p style="text-align: center; font-size: 12px; margin-top: 10px;">شكراً لك على طلبك!</p>
+        </div>
+    </main>
+
+</body>
+</html>
